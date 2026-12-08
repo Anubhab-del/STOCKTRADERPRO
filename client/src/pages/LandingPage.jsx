@@ -35,8 +35,8 @@ const LandingPage = () => {
     { name: 'BANK NIFTY', value: 45250.75, change: -95.50, changePercent: -0.21 }
   ];
 
-  // Get trending stocks (top 6 by volume or change)
-  const trendingStocks = stocks 
+  // Get trending stocks (top 6 by volume or change) - FIXED
+  const trendingStocks = (stocks && Array.isArray(stocks) && stocks.length > 0)
     ? [...stocks]
         .sort((a, b) => Math.abs(b.changePercent) - Math.abs(a.changePercent))
         .slice(0, 6)
@@ -79,7 +79,7 @@ const LandingPage = () => {
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-primary-100">Available Stocks</span>
-                    <span className="text-2xl font-bold">{stocks?.length || 500}+</span>
+                    <span className="text-2xl font-bold">{(stocks && Array.isArray(stocks) ? stocks.length : 500)}+</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-primary-100">Real-time Data</span>
@@ -133,7 +133,9 @@ const LandingPage = () => {
           </div>
           
           {loading ? (
-            <Loader />
+            <div className="flex justify-center py-12">
+              <Loader />
+            </div>
           ) : trendingStocks.length > 0 ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {trendingStocks.map((stock) => (
@@ -168,7 +170,10 @@ const LandingPage = () => {
             </div>
           ) : (
             <div className="text-center py-12">
-              <p className="text-neutral-600">No stocks available. Please seed the database.</p>
+              <p className="text-neutral-600 mb-4">No stocks available yet.</p>
+              <p className="text-sm text-neutral-500">
+                Please make sure the backend is running and database is seeded.
+              </p>
             </div>
           )}
           

@@ -1,17 +1,66 @@
 import api from './api';
 
 const stockService = {
-  getAllStocks: () => api.get('/stocks'),
+  getAllStocks: async () => {
+    try {
+      const response = await api.get('/stocks');
+      return response;
+    } catch (error) {
+      console.error('Error fetching stocks:', error);
+      throw error;
+    }
+  },
   
-  getStockBySymbol: (symbol) => api.get(`/stocks/symbol/${symbol}`),
+  getStockBySymbol: async (symbol) => {
+    try {
+      const response = await api.get(`/stocks/symbol/${symbol}`);
+      return response;
+    } catch (error) {
+      console.error('Error fetching stock by symbol:', error);
+      throw error;
+    }
+  },
   
-  getStockById: (id) => api.get(`/stocks/${id}`),
+  getStockById: async (id) => {
+    try {
+      const response = await api.get(`/stocks/${id}`);
+      return response;
+    } catch (error) {
+      console.error('Error fetching stock by id:', error);
+      throw error;
+    }
+  },
   
-  getTrendingStocks: () => api.get('/stocks/trending'),
+  getTrendingStocks: async () => {
+    try {
+      const response = await api.get('/stocks/trending');
+      return response;
+    } catch (error) {
+      console.error('Error fetching trending stocks:', error);
+      // Fallback to all stocks
+      return stockService.getAllStocks();
+    }
+  },
   
-  getMarketIndices: () => api.get('/stocks/indices'),
+  getMarketIndices: async () => {
+    try {
+      const response = await api.get('/stocks/indices');
+      return response;
+    } catch (error) {
+      console.error('Error fetching market indices:', error);
+      throw error;
+    }
+  },
   
-  searchStocks: (query) => api.get(`/stocks/search?q=${query}`)
+  searchStocks: async (query) => {
+    try {
+      const response = await api.get(`/stocks/search?q=${query}`);
+      return response;
+    } catch (error) {
+      console.error('Error searching stocks:', error);
+      throw error;
+    }
+  }
 };
 
 export default stockService;
